@@ -1,0 +1,388 @@
+[
+    {
+        "id": "0e45ae07293d4470",
+        "type": "tab",
+        "label": "Level 2 - 2410010134",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "6c8b9dde62238922",
+        "type": "ui_gauge",
+        "z": "0e45ae07293d4470",
+        "name": "Suhu",
+        "group": "grp_main",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Suhu DHT22",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "35",
+        "diff": false,
+        "className": "",
+        "x": 700,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "050b6fc0480dbe99",
+        "type": "mqtt in",
+        "z": "0e45ae07293d4470",
+        "name": "iot/2410010134/sensor/suhu",
+        "topic": "iot/2410010134/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_emqx",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 100,
+        "wires": [
+            [
+                "6c8b9dde62238922",
+                "719356fb4a9c4012"
+            ]
+        ]
+    },
+    {
+        "id": "46fe82cd9acb25fd",
+        "type": "ui_switch",
+        "z": "0e45ae07293d4470",
+        "name": "LED (GPIO 2)",
+        "label": "LED (GPIO 2)",
+        "tooltip": "",
+        "group": "grp_main",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": true,
+        "className": "",
+        "x": 190,
+        "y": 160,
+        "wires": [
+            [
+                "be62466a40b8bc76"
+            ]
+        ]
+    },
+    {
+        "id": "be62466a40b8bc76",
+        "type": "mqtt out",
+        "z": "0e45ae07293d4470",
+        "name": "iot/2410010134/aktuator/led",
+        "topic": "iot/2410010134/aktuator/led",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_emqx",
+        "x": 700,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "03d19ab8906fd79d",
+        "type": "mqtt in",
+        "z": "0e45ae07293d4470",
+        "name": "iot/2410010134/status/led",
+        "topic": "iot/2410010134/status/led",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_emqx",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 220,
+        "wires": [
+            [
+                "f4d1e4f8a37e0d6d"
+            ]
+        ]
+    },
+    {
+        "id": "f4d1e4f8a37e0d6d",
+        "type": "ui_text",
+        "z": "0e45ae07293d4470",
+        "group": "grp_main",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Status LED",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 700,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ccfc51ce99908146",
+        "type": "ui_slider",
+        "z": "0e45ae07293d4470",
+        "name": "Kecerahan LED (PWM 0-255)",
+        "label": "Kecerahan LED (PWM 0-255)",
+        "tooltip": "",
+        "group": "grp_main",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "className": "",
+        "x": 190,
+        "y": 280,
+        "wires": [
+            [
+                "291fbaea57d028f8"
+            ]
+        ]
+    },
+    {
+        "id": "291fbaea57d028f8",
+        "type": "mqtt out",
+        "z": "0e45ae07293d4470",
+        "name": "iot/2410010134/aktuator/pwm",
+        "topic": "iot/2410010134/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_emqx",
+        "x": 700,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "783aeb9968e2332d",
+        "type": "mqtt in",
+        "z": "0e45ae07293d4470",
+        "name": "iot/2410010134/status/pwm",
+        "topic": "iot/2410010134/status/pwm",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_emqx",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 340,
+        "wires": [
+            [
+                "6eb0e2d32a25ca82"
+            ]
+        ]
+    },
+    {
+        "id": "6eb0e2d32a25ca82",
+        "type": "ui_text",
+        "z": "0e45ae07293d4470",
+        "group": "grp_main",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "Nilai PWM",
+        "label": "Nilai PWM",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 700,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "719356fb4a9c4012",
+        "type": "function",
+        "z": "0e45ae07293d4470",
+        "name": "Cek suhu > 35",
+        "func": "var t = Number(msg.payload);\nif (isNaN(t)) return null;\nif (t > 35) {\n    var teks = \"⚠ ALARM! Suhu \" + t.toFixed(1) + \"°C melebihi 35°C\";\n    return [{payload: teks, topic: \"ALARM SUHU\", highlight: \"red\"}, {payload: teks, color: \"red\"}];\n}\nreturn [null, {payload: \"Suhu normal (\" + t.toFixed(1) + \"°C)\", color: \"green\"}];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 400,
+        "wires": [
+            [
+                "749f0b6c85d9160e"
+            ],
+            [
+                "d84621ece9daebef"
+            ]
+        ]
+    },
+    {
+        "id": "749f0b6c85d9160e",
+        "type": "ui_toast",
+        "z": "0e45ae07293d4470",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "red",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "Notifikasi Alarm",
+        "x": 700,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "d84621ece9daebef",
+        "type": "ui_text",
+        "z": "0e45ae07293d4470",
+        "group": "grp_main",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "Notifikasi Suhu",
+        "label": "Notifikasi Suhu",
+        "format": "<font color=\"{{msg.color}}\"><b>{{msg.payload}}</b></font>",
+        "layout": "row-spread",
+        "className": "",
+        "x": 700,
+        "y": 430,
+        "wires": []
+    },
+    {
+        "id": "dcbde35168e82728",
+        "type": "mqtt in",
+        "z": "0e45ae07293d4470",
+        "name": "iot/2410010134/alarm/suhu",
+        "topic": "iot/2410010134/alarm/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_emqx",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 460,
+        "wires": [
+            [
+                "16f69d90eb28c997"
+            ]
+        ]
+    },
+    {
+        "id": "16f69d90eb28c997",
+        "type": "ui_text",
+        "z": "0e45ae07293d4470",
+        "group": "grp_main",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "Alarm dari ESP32",
+        "label": "Alarm dari ESP32",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 700,
+        "y": 490,
+        "wires": []
+    },
+    {
+        "id": "grp_main",
+        "type": "ui_group",
+        "name": "Kontrol & Monitoring",
+        "tab": "ui_tab_main",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "broker_emqx",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_tab_main",
+        "type": "ui_tab",
+        "name": "Kontrol IoT 2410010134",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "372cabc3899089ff",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

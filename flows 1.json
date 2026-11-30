@@ -1,0 +1,207 @@
+[
+    {
+        "id": "tab_l1",
+        "type": "tab",
+        "label": "Level 1 - 2410010134",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "gauge",
+        "type": "ui_gauge",
+        "z": "tab_l1",
+        "name": "Suhu",
+        "group": "grp_main",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Suhu DHT22",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "35",
+        "diff": false,
+        "className": "",
+        "x": 700,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "in_suhu",
+        "type": "mqtt in",
+        "z": "tab_l1",
+        "name": "iot/2410010134/sensor/suhu",
+        "topic": "iot/2410010134/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_emqx",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 100,
+        "wires": [
+            [
+                "gauge"
+            ]
+        ]
+    },
+    {
+        "id": "sw_led",
+        "type": "ui_switch",
+        "z": "tab_l1",
+        "name": "LED (GPIO 2)",
+        "label": "LED (GPIO 2)",
+        "tooltip": "",
+        "group": "grp_main",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": true,
+        "className": "",
+        "x": 190,
+        "y": 160,
+        "wires": [
+            [
+                "out_led"
+            ]
+        ]
+    },
+    {
+        "id": "out_led",
+        "type": "mqtt out",
+        "z": "tab_l1",
+        "name": "iot/2410010134/aktuator/led",
+        "topic": "iot/2410010134/aktuator/led",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_emqx",
+        "x": 700,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "in_led",
+        "type": "mqtt in",
+        "z": "tab_l1",
+        "name": "iot/2410010134/status/led",
+        "topic": "iot/2410010134/status/led",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_emqx",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 220,
+        "wires": [
+            [
+                "txt_led"
+            ]
+        ]
+    },
+    {
+        "id": "txt_led",
+        "type": "ui_text",
+        "z": "tab_l1",
+        "group": "grp_main",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Status LED",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 700,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "grp_main",
+        "type": "ui_group",
+        "name": "Kontrol & Monitoring",
+        "tab": "ui_tab_main",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "broker_emqx",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_tab_main",
+        "type": "ui_tab",
+        "name": "Kontrol IoT 2410010134",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "71d2c73965c04cb4",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
